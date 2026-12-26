@@ -1,22 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=300, initial-scale=1">
-<title>NOVA</title>
-<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:300px;height:250px}</style>
-</head>
-<body>
-<script>
-  atOptions = {
-    'key' : 'f46938c3b8775c8e3dd4a6f828357922',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/f46938c3b8775c8e3dd4a6f828357922"></script>
-</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOVA</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <script>
+      atOptions = {
+        'key' : 'f46938c3b8775c8e3dd4a6f828357922',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/f46938c3b8775c8e3dd4a6f828357922"></script>
+
+    <script>
+      // Avisa a NOVA de si hay banner (un iframe o una imagen que haya puesto el código de
+      // Adsterra). Solo manda {nova, ok}: ningún dato.
+      (function () {
+        var tries = 0;
+        function filled() {
+          return !!document.querySelector("iframe, img, ins, a[href]");
+        }
+        function tell(ok) {
+          try { window.parent.postMessage({ nova: "banner", ok: ok }, "*"); } catch (e) {}
+        }
+        function check() {
+          if (filled()) return tell(true);
+          if (++tries >= 10) return tell(false);
+          setTimeout(check, 1000);
+        }
+        window.addEventListener("load", check);
+      })();
+    </script>
+  </body>
 </html>
